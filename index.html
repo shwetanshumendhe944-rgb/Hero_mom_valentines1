@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dedicated to My First Hero | Mom ❤️</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #ff385c;
+            --glass: rgba(255, 255, 255, 0.15);
+            --text: #2d0a12;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            height: 100vh; overflow: hidden; font-family: 'Montserrat', sans-serif;
+            background: #000; display: flex; align-items: center; justify-content: center;
+        }
+
+        .bg-wrapper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(125deg, #ff9a9e 0%, #fecfef 100%);
+            z-index: -1;
+        }
+
+        .orb {
+            position: absolute; width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%; filter: blur(50px);
+            animation: orbMove 20s infinite alternate;
+        }
+        .orb-1 { top: -10%; left: -10%; animation-duration: 15s; }
+        .orb-2 { bottom: -10%; right: -10%; animation-duration: 25s; background: radial-gradient(circle, rgba(255,56,92,0.3) 0%, rgba(255,56,92,0) 70%); }
+
+        @keyframes orbMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 150px); }
+        }
+
+        .container {
+            width: 90%; max-width: 420px; min-height: 550px;
+            background: var(--glass);
+            backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 40px;
+            padding: 40px 25px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; position: relative; z-index: 10;
+        }
+
+        .page { display: none; width: 100%; }
+        .active-page { display: block; animation: slideUp 0.6s ease-out; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--text); margin-bottom: 15px; }
+        p { font-size: 1rem; color: #4a1c26; line-height: 1.7; font-weight: 500; }
+
+        .main-btn {
+            background: var(--primary); color: white; border: none;
+            padding: 16px 30px; border-radius: 30px; font-size: 1rem; font-weight: 700;
+            margin-top: 30px; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 56, 92, 0.4);
+        }
+
+        .gift-box-3d {
+            width: 200px; height: 200px; 
+            background: linear-gradient(135deg, #ff385c, #c9184a);
+            border-radius: 25px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            cursor: pointer; position: relative;
+            box-shadow: 0 20px 40px rgba(135, 31, 55, 0.3);
+            border: 4px solid #fff; animation: floatGift 3s ease-in-out infinite;
+        }
+        
+        .gift-text {
+            color: white; font-size: 1.2rem; font-weight: 800;
+            text-align: center; line-height: 1.2; margin-top: 10px;
+        }
+
+        @keyframes floatGift {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-frame {
+            width: 100%; border-radius: 25px; border: 8px solid #fff;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); display: none;
+        }
+
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; display: none;
+        }
+        .gallery-grid img {
+            width: 100%; height: 110px; object-fit: cover; border-radius: 15px;
+            border: 3px solid #fff;
+        }
+
+        .floating-heart {
+            position: fixed; pointer-events: none; z-index: 100;
+            animation: floatUpCustom 5s linear forwards;
+        }
+        @keyframes floatUpCustom {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            100% { transform: translateY(-100vh) scale(0.8); opacity: 0; }
+        }
+
+        .shine-premium {
+            background: linear-gradient(90deg, #ff385c, #ffd700, #ff385c);
+            background-size: 200% auto; -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; animation: shineEffect 3s linear infinite;
+        }
+        @keyframes shineEffect { to { background-position: 200% center; } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-wrapper">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="page active-page" id="page1">
+            <h1>Pyaari Mummy ❤️</h1>
+            <p>Valentine sirf boyfriend-girlfriend ke liye nahi hota…<br><br>
+               Yeh unke liye hota hai jo bina shart pyaar karte hain. Aur mere liye, <b>woh sirf meri Mummy hain.</b></p>
+            <button class="main-btn" onclick="initExperience()">Shuru Karein?</button>
+        </div>
+
+        <div class="page" id="page2">
+            <div id="gift1" class="gift-box-3d" onclick="revealHero()">
+                <span style="font-size: 3.5rem;">🎁</span>
+                <span class="gift-text">TAP 3 TIMES</span>
+            </div>
+            <img src="hero_mom.jpg" id="heroImg" class="hero-frame animate__animated animate__fadeIn">
+            <h3 id="heroText" style="display:none; margin-top:20px; font-weight:700; color:#590d22;">Meri pehli hero – meri Mummy</h3>
+            <button id="btn2" class="main-btn" style="display:none;" onclick="changePage(3)">Memory Lane</button>
+        </div>
+
+        <div class="page" id="page3">
+            <div id="gift2" style="font-size: 70px; cursor:pointer;" class="animate__animated animate__pulse animate__infinite" onclick="revealGallery()">💝</div>
+            <p id="tapPrompt">Click to see our world</p>
+            <div class="gallery-grid" id="gallery">
+                <img src="img1.jpg"><img src="img2.jpg">
+                <img src="img3.jpg"><img src="img4.jpg">
+                <img src="img5.jpg"><img src="img6.jpg">
+            </div>
+            <button id="btn3" class="main-btn" style="display:none;" onclick="changePage(4)">Read Our Heart 💖</button>
+        </div>
+
+        <div class="page" id="page4">
+            <p style="text-align: justify; font-size: 0.9rem; font-weight: 500;">
+                Meri Mummy meri zindagi ki sabse badi blessing hain. Unhone hamesha bina kisi shart ke mujhe pyaar kiya, samjha aur har mushkil me mera saath diya. Jab main girta hoon to woh mujhe sambhalti hain, jab main udaas hota hoon to woh meri muskaan ban jaati hain. Unki duaon ne hi mujhe har kadam par mazboot banaya hai. Unka pyaar sabse alag, sabse saccha aur sabse khaas hai. Duniya chahe kuch bhi kahe, mere liye meri Mummy hi meri pehli teacher, meri pehli dost aur meri pehli hero hain. Agar meri zindagi ek kahani hai, to uski sabse khoobsurat line meri Mummy hain. Main unse bahut pyaar karta hoon, aur hamesha karta rahunga.
+            </p>
+            <button class="main-btn" onclick="showFinale()">The Surprise</button>
+        </div>
+
+        <div class="page" id="page5">
+            <h1 class="shine-premium animate__animated animate__heartBeat animate__infinite">Happy Valentine's Day Mummy! 💖</h1>
+            <p style="margin-top:20px; font-size:0.8rem; font-style:italic;">I hope so mummy yeh website aapko pasand aayi ho, yeh maine poori mehnat aur dil se banayi hai.</p>
+        </div>
+    </div>
+
+    <script>
+        let tapCount = 0;
+        const audio = document.getElementById('bgMusic');
+
+        function initExperience() {
+            audio.play();
+            changePage(2);
+            setInterval(createLoveElement, 400);
+        }
+
+        function changePage(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById('page'+n).classList.add('active-page');
+        }
+
+        function revealHero() {
+            tapCount++;
+            if(tapCount >= 3) {
+                document.getElementById('gift1').style.display = 'none';
+                document.getElementById('heroImg').style.display = 'block';
+                document.getElementById('heroText').style.display = 'block';
+                document.getElementById('btn2').style.display = 'block';
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.8 } });
+            }
+        }
+
+        function revealGallery() {
+            document.getElementById('gift2').style.display = 'none';
+            document.getElementById('tapPrompt').style.display = 'none';
+            document.getElementById('gallery').style.display = 'grid';
+            document.getElementById('btn3').style.display = 'block';
+        }
+
+        function showFinale() {
+            changePage(5);
+            var duration = 10 * 1000;
+            var end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 } });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 } });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+
+        function createLoveElement() {
+            const el = document.createElement('div');
+            const isB = Math.random() > 0.5;
+            el.innerHTML = isB ? '🎈' : '❤️';
+            el.className = 'floating-heart';
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 25 + 20) + 'px';
+            if(isB) el.style.filter = `hue-rotate(${Math.random() * 360}deg)`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
